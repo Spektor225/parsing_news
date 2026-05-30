@@ -1,0 +1,34 @@
+model News {
+    id   BigInt @id @default(autoincrement()) @db.BigInt
+    uuid String @unique @default(uuid(7)) @db.Uuid
+
+    url      String  @unique @db.Text
+    title    String? @db.Text
+    announce String? @db.Text
+
+    full_text String? @db.Text
+    author    String? @db.Text
+
+    summary    String?  @db.Text
+    comments   String?  @db.Text
+    categories String[] @default([]) @db.Text
+    tags       String[] @default([]) @db.Text
+
+    date_publication DateTime? @default(now()) @db.Timestamptz(6)
+
+    is_full Boolean @default(false) @db.Boolean
+
+    is_block          Boolean @default(false) @db.Boolean
+    block_description String?
+
+    date_create DateTime @default(now()) @db.Timestamptz(6)
+    date_update DateTime @updatedAt @db.Timestamptz(6)
+
+    images   Images[]
+    metadata Metadata?
+
+    @@index([url])
+    @@index([categories])
+    @@index([tags])
+    @@map("news")
+}

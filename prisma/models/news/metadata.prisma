@@ -1,0 +1,17 @@
+model Metadata {
+    id      BigInt @id @default(autoincrement()) @db.BigInt
+    uuid    String @unique @default(uuid(7)) @db.Uuid
+    news_id BigInt @unique @db.BigInt
+
+    site_name          String? @db.Text
+    language           String? @db.Text
+    page_type          String? @db.Text
+    extraction_quality Float   @db.DoublePrecision
+
+    date_create DateTime @default(now()) @db.Timestamptz(6)
+    date_update DateTime @updatedAt @db.Timestamptz(6)
+
+    news News @relation(fields: [news_id], references: [id], onDelete: Cascade)
+
+    @@map("metadata")
+}
